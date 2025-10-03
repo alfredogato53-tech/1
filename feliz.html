@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tulipanes Azules - Feliz Cumpleaños Dayana</title>
+    <style>
+        body {
+            background: #111827;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .tulipanes {
+            margin-top: 40px;
+        }
+        .mensaje {
+            margin-top: 40px;
+            font-size: 2em;
+            color: #60a5fa;
+            font-weight: bold;
+            text-shadow: 1px 1px 8px #1e40af, 0 0 16px #3b82f6;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s 1.5s, transform 1s 1.5s;
+            text-align: center;
+        }
+        .mensaje.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Animaciones SVG */
+        .tulipan-part {
+            opacity: 0;
+            transform: scale(0.7) translateY(40px);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+        .tulipan-part.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="tulipanes">
+        <svg id="tulipanesSVG" width="340" height="280" viewBox="0 0 340 280">
+            <!-- Tallo izquierdo -->
+            <rect class="tulipan-part" id="tallo1" x="80" y="130" width="8" height="100" rx="4" fill="#22c55e"/>
+            <!-- Tallo centro -->
+            <rect class="tulipan-part" id="tallo2" x="166" y="110" width="8" height="120" rx="4" fill="#16a34a"/>
+            <!-- Tallo derecho -->
+            <rect class="tulipan-part" id="tallo3" x="250" y="130" width="8" height="100" rx="4" fill="#22c55e"/>
+            <!-- Hoja izquierda -->
+            <path class="tulipan-part" id="hoja1" d="M88 200 Q60 230 110 240 Q90 210 88 200" fill="#4ade80"/>
+            <!-- Hoja derecha -->
+            <path class="tulipan-part" id="hoja2" d="M258 200 Q290 230 240 240 Q260 210 258 200" fill="#4ade80"/>
+            <!-- Tulipán izquierdo -->
+            <g class="tulipan-part" id="flor1">
+                <ellipse cx="84" cy="130" rx="26" ry="36" fill="#3b82f6"/>
+                <path d="M60 130 Q84 80 108 130 Q97 120 84 130 Q71 120 60 130" fill="#2563eb"/>
+                <ellipse cx="84" cy="120" rx="8" ry="10" fill="#a5b4fc" opacity="0.7"/>
+            </g>
+            <!-- Tulipán centro -->
+            <g class="tulipan-part" id="flor2">
+                <ellipse cx="170" cy="110" rx="30" ry="44" fill="#60a5fa"/>
+                <path d="M140 110 Q170 50 200 110 Q185 95 170 110 Q155 95 140 110" fill="#2563eb"/>
+                <ellipse cx="170" cy="98" rx="10" ry="13" fill="#a5b4fc" opacity="0.7"/>
+            </g>
+            <!-- Tulipán derecho -->
+            <g class="tulipan-part" id="flor3">
+                <ellipse cx="254" cy="130" rx="26" ry="36" fill="#3b82f6"/>
+                <path d="M230 130 Q254 80 278 130 Q267 120 254 130 Q241 120 230 130" fill="#2563eb"/>
+                <ellipse cx="254" cy="120" rx="8" ry="10" fill="#a5b4fc" opacity="0.7"/>
+            </g>
+        </svg>
+    </div>
+    <div class="mensaje" id="mensaje">
+        Feliz cumpleaños a la niña más bonita, a ti Dayis
+    </div>
+    <script>
+        // Animación secuencial de los tulipanes
+        const partes = [
+            'tallo1', 'tallo2', 'tallo3',
+            'hoja1', 'hoja2',
+            'flor1', 'flor2', 'flor3'
+        ];
+        partes.forEach((id, i) => {
+            setTimeout(() => {
+                document.getElementById(id).classList.add('visible');
+            }, 300 * i);
+        });
+        // Mostrar mensaje al final
+        setTimeout(() => {
+            document.getElementById('mensaje').classList.add('visible');
+        }, 300 * partes.length + 500);
+    </script>
+</body>
+</html>
